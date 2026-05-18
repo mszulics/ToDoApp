@@ -8,7 +8,6 @@ public class TaskService {
 
     private final TaskRepository taskRepository;
 
-    // Konstruktor alapú függőség-befecskendezés (Tiszta kód szabály)
     public TaskService(TaskRepository taskRepository) {
         this.taskRepository = taskRepository;
     }
