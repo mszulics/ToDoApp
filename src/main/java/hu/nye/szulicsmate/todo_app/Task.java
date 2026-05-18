@@ -1,9 +1,6 @@
 package hu.nye.szulicsmate.todo_app;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Task {
@@ -13,6 +10,11 @@ public class Task {
     private Long id;
     private String title;
     private boolean completed;
+
+    // A két tábla összekötése: sok feladathoz tartozhat egy kategória
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;
 
     public Task() {}
 
@@ -27,4 +29,6 @@ public class Task {
     public void setTitle(String title) { this.title = title; }
     public boolean isCompleted() { return completed; }
     public void setCompleted(boolean completed) { this.completed = completed; }
+    public Category getCategory() { return category; }
+    public void setCategory(Category category) { this.category = category; }
 }
