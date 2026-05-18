@@ -1,0 +1,29 @@
+### 1. GET - Összes feladat lekérése
+GET http://localhost:8080/api/tasks
+
+###
+
+### 2. POST - Új feladat hozzáadása
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+
+{
+    "title": "Kenyeret venni",
+    "completed": false
+}
+
+###
+
+### 3. PUT - Feladat frissítése (Készre jelentés)
+PUT http://localhost:8080/api/tasks/1
+Content-Type: application/json
+
+{
+    "title": "Kenyeret venni",
+    "completed": true
+}
+
+###
+
+### 4. DELETE - Feladat törlése
+DELETE http://localhost:8080/api/tasks/1
